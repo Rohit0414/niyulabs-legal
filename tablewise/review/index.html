@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablewise review fixes</title>
+<style>body{margin:0;background:#fff;color:#1a1a1a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}main{max-width:820px;margin:40px auto;padding:0 16px}h2{margin-top:2em}img{max-width:100%;border:1px solid #ddd;border-radius:6px}code{background:#f3f3f3;padding:1px 4px;border-radius:3px}</style>
+</head>
+<body>
+<main>
+<h1>Tablewise: BigQuery Sync: review fixes (Dec 1, 2026)</h1>
+
+<h2 id="sync">2.1.4 Synchronize data accurately / 2.2.1 Use Shopify APIs</h2>
+<p><b>Cause:</b> the review store and our own store were both told to use the dataset <code>shopify</code> in the same Google Cloud project.
+Tablewise's tables have no store column, so both stores' rows landed in the same tables: 58 + 6 = 64 orders, 29 + 17 = 46 products.
+Every number on the dashboard is read back from BigQuery, so it showed the mixed tables.</p>
+<p><b>Fix (version 4f17c94):</b> a dataset now belongs to one store. Tablewise labels the dataset with the store's domain and refuses one already used by
+another store, with a clear message. The connection page now suggests a dataset named after the store (<code>shopify_&lt;store&gt;</code>), so each review store gets an empty dataset of its own.</p>
+<p>After the fix, our store's dashboard matches Shopify: 58 orders (Orders badge in the admin: 58) and 29 products.</p>
+<img src="counts-match-shopify.jpg" alt="Tablewise dashboard showing 58 orders and 29 products, matching the Shopify admin">
+
+<h2 id="credentials">4.5.4 Include test credentials</h2>
+<p>The testing instructions contain the Google Cloud project ID (<code>bigquery-466204</code>) and a complete service-account JSON key for it
+(free BigQuery sandbox, no billing needed). Uninstalling the app erases the saved connection by design. After a reinstall the fields are empty again,
+so the project ID and key from the testing instructions must be pasted again. The testing instructions now say this.</p>
+<p>We also fixed the page you saw after reinstalling: when the Shopify admin opened the app's public front page (the "Shop domain / Log in" form),
+Tablewise now sends it straight into the app.</p>
+<img src="test-credentials-connected.png" alt="Connection page connected with the review credentials">
+</main>
+</body>
+</html>
