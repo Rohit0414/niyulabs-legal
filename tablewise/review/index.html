@@ -19,7 +19,17 @@ another store, with a clear message. The connection page now suggests a dataset 
 <p>After the fix, our store's dashboard matches Shopify: 58 orders (Orders badge in the admin: 58) and 29 products.</p>
 <img src="counts-match-shopify.jpg" alt="Tablewise dashboard showing 58 orders and 29 products, matching the Shopify admin">
 
-<h2 id="credentials">4.5.4 Include test credentials</h2>
+<h2 id="one-click">4.5.4 Include test credentials (Dec 2): no key to paste</h2>
+<p>In the last test only the first line of the key reached the key field (<code>{ "type": "service_account"</code>), so it was rejected as invalid JSON.
+Copying a 2,300-character key by hand is fragile, so reviewers no longer need to:</p>
+<ul>
+<li>On Shopify's review stores for this app (<code>app-review-2f3b6d46-…</code>), the BigQuery connection page now shows
+<b>Connect to the test project</b>. One click connects the store to our test project <code>bigquery-466204</code>, dataset <code>tablewise_review</code>, and the first sync starts. Nothing to paste.</li>
+<li>The full key is still in the testing instructions as a fallback. A pasted key whose line breaks were changed in copying is now accepted too.</li>
+<li>After a reinstall, click the button again: uninstalling erases the saved connection by design.</li>
+</ul>
+
+<h2 id="credentials">4.5.4 Include test credentials (Dec 1)</h2>
 <p>The testing instructions contain the Google Cloud project ID (<code>bigquery-466204</code>) and a complete service-account JSON key for it
 (free BigQuery sandbox, no billing needed). Uninstalling the app erases the saved connection by design. After a reinstall the fields are empty again,
 so the project ID and key from the testing instructions must be pasted again. The testing instructions now say this.</p>
