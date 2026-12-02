@@ -19,6 +19,19 @@ another store, with a clear message. The connection page now suggests a dataset 
 <p>After the fix, our store's dashboard matches Shopify: 58 orders (Orders badge in the admin: 58) and 29 products.</p>
 <img src="counts-match-shopify.jpg" alt="Tablewise dashboard showing 58 orders and 29 products, matching the Shopify admin">
 
+<h2 id="plans">1.2.3 Allow pricing plan changes (Dec 2)</h2>
+<p><b>Cause:</b> development stores were shown the top plan (Pro), and the only plan control was "Upgrade to &lt;next plan&gt;", which Pro does not have.</p>
+<p><b>Fix (version 2677d1b):</b></p>
+<ul>
+<li>The plan card on the Sync page now always has <b>Change plan</b>, on every plan. It opens Shopify's plan page, where merchants upgrade or downgrade (Shopify App Pricing / managed pricing, so charges appear in the store's charge history). A store below Pro also gets <b>Upgrade to &lt;next plan&gt;</b>.</li>
+<li>The Standard-only query on Tables &amp; queries links to the plans.</li>
+<li>A store without a subscription is now on Free, development stores included. Choosing Free on the plan page therefore takes effect, and development stores test every paid plan free with "Test with this plan".</li>
+<li>Plan changes take effect at once: the plan is read from Shopify on every page load and before every sync.</li>
+</ul>
+<img src="plan-card.png" alt="Plan card showing Free with Upgrade to Standard and Change plan buttons">
+<p>Change plan opens Shopify's plan page:</p>
+<img src="plan-page.jpg" alt="Shopify plan selection page for Tablewise with Free, Standard, Advanced and Pro">
+
 <h2 id="one-click">4.5.4 Include test credentials (Dec 2): no key to paste</h2>
 <p>In the last test only the first line of the key reached the key field (<code>{ "type": "service_account"</code>), so it was rejected as invalid JSON.
 Copying a 2,300-character key by hand is fragile, so reviewers no longer need to:</p>
